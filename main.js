@@ -5,13 +5,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070707);
 
-const camera = new THREE.PerspectiveCamera(
-  35,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  100
-);
-camera.position.set(3, 2, 6);
+const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(1, 3, 4);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -32,7 +27,6 @@ scene.add(keyLight);
 const fillLight = new THREE.DirectionalLight(0xffffff, 0.8);
 fillLight.position.set(-5, 3, -5);
 scene.add(fillLight);
-
 scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
 const canvas = document.createElement("canvas");
@@ -41,6 +35,8 @@ canvas.height = 256;
 const ctx = canvas.getContext("2d");
 
 function drawText(text) {
+  const limitedText = text.substring(0, 11);
+
   ctx.fillStyle = "#ffffff"; 
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   
@@ -52,9 +48,9 @@ function drawText(text) {
   const x = canvas.width / 2;
   const y = canvas.height / 2;
   
-  ctx.fillText(text, x, y);
-  ctx.fillText(text, x - canvas.width, y);
-  ctx.fillText(text, x + canvas.width, y);
+  ctx.fillText(limitedText, x, y);
+  ctx.fillText(limitedText, x - canvas.width, y);
+  ctx.fillText(limitedText, x + canvas.width, y);
 }
 
 drawText("HELLO");
@@ -73,7 +69,6 @@ const billboard = new THREE.Mesh(
 );
 
 const loader = new GLTFLoader();
-
 loader.load(
   "./david.glb",
   (gltf) => {
@@ -89,9 +84,21 @@ loader.load(
 );
 
 const textInput = document.getElementById("textInput");
+const warning = document.getElementById("limit-warning");
+
 if (textInput) {
+  textInput.maxLength = 11; 
   textInput.addEventListener("input", (e) => {
-    drawText(e.target.value.toUpperCase() || " ");
+    const val = e.target.value;
+    
+    // Toggle red warning text
+    if (val.length >= 11) {
+      warning.style.display = "block";
+    } else {
+      warning.style.display = "none";
+    }
+
+    drawText(val.toUpperCase() || " ");
     texture.needsUpdate = true;
   });
 }
