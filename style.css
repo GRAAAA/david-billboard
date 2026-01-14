@@ -1,0 +1,64 @@
+:root {
+  --bg: #070707;
+  --fg: #f7f5f2;
+  --muted: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+}
+
+/* Canvas */
+canvas {
+  display: block;
+}
+
+/* Hint */
+.hint {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  font-size: 12px;
+  opacity: 0.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Input Bar */
+.input-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 90%);
+  padding: 12px 20px;
+
+  display: flex;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+}
+
+.input-bar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-size: 16px;
+}
+
+.input-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
