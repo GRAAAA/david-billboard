@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style.css" />
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
   <script type="importmap">
   {
     "imports": {
@@ -17,18 +19,21 @@
 </head>
 
 <body>
+  <div id="loader-overlay"></div>
+
   <div class="hint">TYPE A THOUGHT</div>
 
-    <div class="input-bar">
-        <input type="text" id="textInput" placeholder="TYPE SOMETHING..." maxlength="11">
-        <span id="limit-warning" style="color: #ff4444; font-size: 10px; position: absolute; bottom: -20px; display: none; font-family: monospace;">WORD LIMIT REACHED</span>
-    </div>
+  <div class="input-bar">
+    <input type="text" id="textInput" placeholder="TYPE SOMETHING..." maxlength="11">
+    <span id="limit-warning">WORD LIMIT REACHED</span>
+  </div>
     
   <script type="module" src="main.js"></script>
+
   <footer>
-  <p>This webpage is under <strong>GRAAAA</strong>. All code is available on 
-    <a href="https://github.com/GRAAAA/david-billboard" target="_blank">GitHub</a>.
-  </p>
-</footer>
+    <p>This webpage is under <strong>GRAAAA</strong>. All code is available on 
+      <a href="https://github.com/GRAAAA/david-billboard" target="_blank">GitHub</a>.
+    </p>
+  </footer>
 </body>
 </html>
